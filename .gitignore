@@ -4,3 +4,5 @@ MMME3085 Project Marking Template26-27.xlsx
 *.exe
 .$*.bkp
 .$*.dtmp
+build/
+.DS_Store

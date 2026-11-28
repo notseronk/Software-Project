@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": ".",
-      "program": "build/Debug/outDebug",
+      "cwd": "c:/Users/lolym/OneDrive - The University of Nottingham/Third year/Computer Engineering and Mechatronics/Software Project/RobotWriter5.0_Skeleton",
+      "program": "c:/Users/lolym/OneDrive - The University of Nottingham/Third year/Computer Engineering and Mechatronics/Software Project/RobotWriter5.0_Skeleton/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
