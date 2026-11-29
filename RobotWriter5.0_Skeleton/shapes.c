@@ -9,25 +9,52 @@ struct shape *loadshapes(char *filename, int *count){
     FILE *shapeloader = fopen(filename, "r");
     
     if (shapeloader == NULL){
-        printf("error!");
+        printf("error! Shape could not be read!\n");
         return 0;
     }
     
-    int numshapes, i, j;
+    int numshapes=0, i, j;
     
     fscanf(shapeloader, "NumShapes %d", &numshapes);
+    if (numshapes<=0){
+        printf("invalid header!\n");
+        fclose(shapeloader);
+        return 0;
+    }
     struct shape *shapes = calloc(numshapes,sizeof(struct shape));
+
+    if (shapes==NULL){
+        printf("shapes couldnt be allocated to memory!\n");
+        fclose(shapeloader);
+        return 0;
+
+    }
 
     for (i=0; i<numshapes; i++)
     {
        fscanf(shapeloader, "%49s %d",shapes[i].name, &shapes[i].no_of_pts);
+
+       if(shapes[i].no_of_pts<=0){
+        printf("invalid shape!\n");
+        freeshapes(shapes,numshapes);
+        fclose(shapeloader);
+        return 0;
+       }
+
        shapes[i].points=malloc(shapes[i].no_of_pts*sizeof(struct point)); 
+
+       if (shapes[i].points ==0){
+       printf("memory allocation failed!\n");
+       freeshapes(shapes,numshapes);
+       fclose(shapeloader);
+       return 0;
+       }
+
        for (j=0; j<shapes[i].no_of_pts; j++)
        {
             fscanf(shapeloader,"%f %f %d",&shapes[i].points[j].x,&shapes[i].points[j].y,&shapes[i].points[j].pen);
        }
 
-    
     }
 
     fclose(shapeloader);
@@ -52,7 +79,7 @@ void freeshapes(struct shape *shapes, int count){
 
     else{
         
-        for(int i=0;i<count-1; i++){
+        for(int i=0;i<count; i++){
         free(shapes[i].points);
         }
 

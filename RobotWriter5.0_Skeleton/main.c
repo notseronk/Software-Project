@@ -15,6 +15,12 @@ int main()
     int count;
     struct shape *shapes;
     shapes = loadshapes("ShapeStrokeData.txt",&count);
+    if (shapes == 0){
+        printf("ERROR, no shapes!\n");
+        freeshapes(shapes, count);
+        return 0;
+    }
+
     printlist(shapes, count);
     freeshapes(shapes, count);
     char buffer[100];
