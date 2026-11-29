@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "rs232.h"
 #include "serial.h"
+#include "shapes.h"
 
 #define bdrate 115200               /* 115200 baud */
 
@@ -11,6 +12,11 @@ void SendCommands (char *buffer );
 
 int main()
 {
+    int count;
+    struct shape *shapes;
+    shapes = loadshapes("ShapeStrokeData.txt",&count);
+    printlist(shapes, count);
+    freeshapes(shapes, count);
     char buffer[100];
  
     // If we cannot open the port then give up immediatly
