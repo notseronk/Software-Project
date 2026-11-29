@@ -52,7 +52,14 @@ struct shape *loadshapes(char *filename, int *count){
 
        for (j=0; j<shapes[i].no_of_pts; j++)
        {
-            fscanf(shapeloader,"%f %f %d",&shapes[i].points[j].x,&shapes[i].points[j].y,&shapes[i].points[j].pen);
+        if  (fscanf(shapeloader,"%f %f %d",&shapes[i].points[j].x,&shapes[i].points[j].y,&shapes[i].points[j].pen)!=3){
+            printf("Error! could not read value for %s at point %d\n", shapes[i].name, j+1);
+            freeshapes(shapes,numshapes);
+            fclose(shapeloader);
+            return 0;
+
+        }
+
        }
 
     }
