@@ -1,0 +1,5 @@
+test 1: boundary: grid size 30
+test 2: boundary: grid size 100
+test 3: grid size 90
+
+tested with square in (2,2) and inverted triangle in (2,1)
