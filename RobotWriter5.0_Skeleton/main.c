@@ -58,6 +58,7 @@ int main()
    drawgrid(90);
    drawshape(&shapes[0],2,2,90);
    drawshape(&shapes[1],2,1,90);
+   drawshape(&shapes[5],1,1,90);
    moveto(0,0);
    freeshapes(shapes, count);
 
