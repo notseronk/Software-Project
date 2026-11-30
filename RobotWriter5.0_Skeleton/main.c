@@ -19,11 +19,10 @@ int main()
     if (shapes == 0){
         printf("ERROR, no shapes!\n");
         freeshapes(shapes, count);
-        return 0;
+        return 1;
     }
 
     printlist(shapes, count);
-    freeshapes(shapes, count);
     char buffer[100];
  
     // If we cannot open the port then give up immediatly
@@ -59,6 +58,8 @@ int main()
    drawgrid(90);
    drawshape(&shapes[0],2,2,90);
    drawshape(&shapes[1],2,1,90);
+   moveto(0,0);
+   freeshapes(shapes, count);
 
     // Before we exit the program we need to close the COM port
     CloseRS232Port();

@@ -48,7 +48,6 @@ moveto(gridsize,-cellsize);
 lineto(0,-cellsize);
 moveto(0,-cellsize*2);
 lineto(gridsize,-cellsize*2);
-moveto(0,0);
 }
 
 void drawshape(struct shape *shapes,int column, int row, float gridsize){
