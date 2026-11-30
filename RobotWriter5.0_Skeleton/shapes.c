@@ -70,13 +70,9 @@ struct shape *loadshapes(char *filename, int *count){
 }
 
 void printlist(struct shape *shapes, int count){ //gives the name of the shapes to the user
-
+    printf("Shapes available\n");
     for (int i = 0; i < count ; i++){
-    printf("%s (%d points)\n", shapes[i].name, shapes[i].no_of_pts); //for each shape, list name and number of points
-
-        for (int j = 0; j<shapes[i].no_of_pts;j++){ 
-        printf (" %.1f x, %.1f y, %d pen\n", shapes[i].points[j].x,shapes[i].points[j].y,shapes[i].points[j].pen);//for each point list x,y, and pen
-        }
+    printf("(%d) %s\n",i+1,shapes[i].name); //for each shape, list name and number of points
     }
 }
 

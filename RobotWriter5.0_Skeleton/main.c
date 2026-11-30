@@ -6,6 +6,7 @@
 #include "serial.h"
 #include "shapes.h"
 #include "gcode.h"
+#include "game.h"
 
 #define bdrate 115200               /* 115200 baud */
 
@@ -23,13 +24,19 @@ int main()
     }
 
     printlist(shapes, count);
+    int p1shape = shapeselection(1, count, -1);
+    int p2shape = shapeselection(2, count, p1shape);
+    printf("Player 1: %s, Player 2: %s\n", shapes[p1shape].name, shapes[p2shape].name);
+    float size = sizegrid();
+    
     char buffer[100];
  
     // If we cannot open the port then give up immediatly
     if ( CanRS232PortBeOpened() == -1 )
     {
         printf ("\nUnable to open the COM port (specified in serial.h) ");
-        exit (0);
+        freeshapes(shapes,count);
+        exit (1);
     }
 
     // Time to wake up the robot
@@ -54,11 +61,8 @@ int main()
     sprintf (buffer, "S0\n");
     SendCommands(buffer);
 
-    // These are sample commands to draw out some information - these are the ones you will be generating.
-   drawgrid(90);
-   drawshape(&shapes[0],2,2,90);
-   drawshape(&shapes[1],2,1,90);
-   drawshape(&shapes[5],1,1,90);
+    //draws the grid out and the players chosen moves.
+   drawgrid(size);
    moveto(0,0);
    freeshapes(shapes, count);
 
