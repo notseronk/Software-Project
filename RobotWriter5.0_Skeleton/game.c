@@ -17,7 +17,7 @@ int shapeselection(int playerno, int count, int taken){
     
     int choice = 0; //sets the condition so its invalid and the loop starts
     while (choice <=0 || choice>count|| choice==taken+1){ //while any of these invalid conditions are true..
-    printf("player %d, select a shape (from 1-%d)\n",playerno, count);//prompt the user
+    printf("player %1d, select a shape (from 1-%d)\n",playerno, count);//prompt the user
      
     if (scanf("%d",&choice)!=1){ //if characters are typed into scanf
         printf("invalid choice!\n");
@@ -38,8 +38,6 @@ int shapeselection(int playerno, int count, int taken){
 
 return choice-1; //return the shape value
 }
-
-
 
 float sizegrid(void){
 int gridsize=0;
@@ -66,15 +64,15 @@ void getmove(int playerno, int board[3][3], int *col, int*row){
     int used = 0;
 
     while (used==0){
-        printf("player %d, enter your selected row and column to play (1-3)x (1-3)y",playerno);
-        if (scanf("%d %d", &r,&c)!=2){
+        printf("player %d, enter your selected row and column to play (1-3)column (1-3)row\n",playerno);
+        if (scanf("%1d %1d",&c,&r)!=2){
             printf("please enter 2 numbers!");  
         }
         else if (r<1 ||r>3 || c<1 ||c>3){
             printf("row and column must be (1-3)!");
         }
         else if (board[r-1][c-1] !=0){
-            printf ("space is taken!");
+            printf("space is taken!");
         }
         
         else {
@@ -121,42 +119,42 @@ switch (winner){ //pick the start and end cells (column, row 1-3) of the winning
 
 
 case 1:
-    printf("bottom row!");
+    printf("bottom row!\n");
     startcol=1, endcol=3, startrow=1, endrow=1;
     break;
 
 case 2:
-    printf("middle row!");
+    printf("middle row!\n");
     startcol=1, endcol=3, startrow=2, endrow=2;
     break;
 
 case 3:
-    printf("top row!");
+    printf("top row!\n");
     startcol=1, endcol=3, startrow=3, endrow=3;
     break;
 
 case 4:
-    printf("left column!");
+    printf("left column!\n");
     startcol=1, endcol=1, startrow=1, endrow=3;
     break;
 
 case 5:
-    printf("middle column!");
+    printf("middle column!\n");
     startcol=2, endcol=2, startrow=1, endrow=3;
     break;
 
 case 6:
-    printf("right column!");
+    printf("right column!\n");
     startcol=3, endcol=3, startrow=1, endrow=3;
     break;
 
 case 7:
-    printf("L bot to R top diagonal!");
+    printf("L bot to R top diagonal!\n");
     startcol=1, endcol=3, startrow=1, endrow=3;
     break;
 
 case 8:
-    printf("R bot to L top diagonal!");
+    printf("R bot to L top diagonal!\n");
     startcol=3, endcol=1, startrow=1, endrow=3;
     break;
 

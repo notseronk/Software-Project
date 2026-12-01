@@ -99,13 +99,11 @@ int main()
         {
 
             if (player == 1)
-
             {
                 player = 2;
             }
 
             else
-
             {
                 (player = 1);
             }
@@ -114,7 +112,7 @@ int main()
 
     if (winner == 0)
     {
-        printf("its a draw!");
+        printf("its a draw!\n");
     }
 
     moveto(0, 0);
