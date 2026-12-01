@@ -1,0 +1,15 @@
+CUSTOM_SHAPE (6 points)
+ 0.0 x, 4.0 y, 0 pen
+ 10.0 x, 4.0 y, 1 pen
+ 16.0 x, 12.0 y, 1 pen
+ 6.0 x, 12.0 y, 1 pen
+ 0.0 x, 4.0 y, 1 pen
+ 0.0 x, 0.0 y, 0 pen
+
+//inputted into main.c
+drawgrid(90);
+drawshape(&shapes[0],2,2,90);
+drawshape(&shapes[1],2,1,90);
+drawshape(&shapes[5],1,1,90); //custom shape function
+moveto(0,0);
+freeshapes(shapes, count);
