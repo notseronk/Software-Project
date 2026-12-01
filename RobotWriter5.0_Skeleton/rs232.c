@@ -533,7 +533,7 @@ void RS232_flushRXTX(int comport_number)
 
 #else  /* windows */
 
-#define RS232_PORTNR  16
+#define RS232_PORTNR  7
 
 HANDLE Cport[RS232_PORTNR];
 

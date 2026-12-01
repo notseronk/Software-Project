@@ -2,6 +2,7 @@
 #include "gcode.h"
 #include "shapes.h"
 #include "serial.h"
+#include <windows.h>
 
 int pen_is_down = 0; // tracks the pen: 0 = up, 1 = down. Starts up because the start-up commands send S0
 
