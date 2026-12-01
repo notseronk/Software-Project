@@ -2,6 +2,8 @@
 #define GAME_H_INCLUDED
 
 #include "gcode.h"
+#include <windows.h>
+
 
 void clearinput(void);
 int shapeselection(int playerno, int count, int taken);
