@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "game.h"
+#include "gcode.h"
 
 void clearinput(void){
     int c;
@@ -38,6 +39,8 @@ int shapeselection(int playerno, int count, int taken){
 return choice-1; //return the shape value
 }
 
+
+
 float sizegrid(void){
 int gridsize=0;
 while (gridsize<30||gridsize>100){
@@ -56,4 +59,118 @@ while (gridsize<30||gridsize>100){
     }
 
 return(gridsize);
+}
+
+void getmove(int playerno, int board[3][3], int *col, int*row){
+    int r=0, c=0;
+    int used = 0;
+
+    while (used==0){
+        printf("player %d, enter your selected row and column to play (1-3)x (1-3)y",playerno);
+        if (scanf("%d %d", &r,&c)!=2){
+            printf("please enter 2 numbers!");  
+        }
+        else if (r<1 ||r>3 || c<1 ||c>3){
+            printf("row and column must be (1-3)!");
+        }
+        else if (board[r-1][c-1] !=0){
+            printf ("space is taken!");
+        }
+        
+        else {
+            used=1;
+        }
+
+        clearinput();
+    }
+
+    *col = c;
+    *row = r;
+}
+
+int checkwin(int board[3][3], int playerno){
+    for(int r = 0; r<3 ; r++){
+        if (board[r][0] == playerno && board[r][1] == playerno && board[r][2] == playerno){
+            return r+1;
+        }
+
+    }
+    for(int c = 0; c<3 ; c++){
+        if (board[0][c] == playerno && board[1][c] == playerno && board[2][c] == playerno){
+            return c+4;
+        }
+    }
+
+    if (board[0][0] == playerno && board[1][1] == playerno && board[2][2] == playerno){
+            return 7; 
+    }
+
+     if (board[0][2] == playerno && board[1][1] == playerno && board[2][0] == playerno){
+            return 8; 
+    }
+
+    return 0;
+
+}
+
+void drawline(int winner, float gridsize){
+
+int startcol=0, endcol=0, startrow=0, endrow=0;
+
+switch (winner){ //pick the start and end cells (column, row 1-3) of the winning line
+
+
+case 1:
+    printf("bottom row!");
+    startcol=1, endcol=3, startrow=1, endrow=1;
+    break;
+
+case 2:
+    printf("middle row!");
+    startcol=1, endcol=3, startrow=2, endrow=2;
+    break;
+
+case 3:
+    printf("top row!");
+    startcol=1, endcol=3, startrow=3, endrow=3;
+    break;
+
+case 4:
+    printf("left column!");
+    startcol=1, endcol=1, startrow=1, endrow=3;
+    break;
+
+case 5:
+    printf("middle column!");
+    startcol=2, endcol=2, startrow=1, endrow=3;
+    break;
+
+case 6:
+    printf("right column!");
+    startcol=3, endcol=3, startrow=1, endrow=3;
+    break;
+
+case 7:
+    printf("L bot to R top diagonal!");
+    startcol=1, endcol=3, startrow=1, endrow=3;
+    break;
+
+case 8:
+    printf("R bot to L top diagonal!");
+    startcol=3, endcol=1, startrow=1, endrow=3;
+    break;
+
+default:
+    return; //not a valid winning line, so draw nothing
+    }
+
+//convert rows/cols into coords and draw the line!
+float cellsize = gridsize / 3;
+float startX = (startcol - 0.5f) * cellsize;
+float startY = -gridsize + (startrow - 0.5f) * cellsize;
+float endX   = (endcol   - 0.5f) * cellsize;
+float endY   = -gridsize + (endrow   - 0.5f) * cellsize;
+moveto(startX, startY);
+lineto(endX, endY);
+
 }
