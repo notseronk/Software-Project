@@ -121,7 +121,7 @@ int main()
     CloseRS232Port();
     printf("Com port now closed\n");
 
-    return (0);/
+    return (0);
 }
 
 // Send the data to the robot - note in 'PC' mode you need to hit space twice
